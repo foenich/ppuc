@@ -967,6 +967,44 @@ int main(int argc, char** argv)
         if (switchState->number < 200 || switchState->number > 241)
         {
           int switchNumber = (switchState->number < 241) ? switchState->number : 240 - switchState->number;
+
+            // Quick and dirty hack to get foenichs Quicksilver running
+            // Remap Switches from 100 to 180 (to be able to use two (each on one board) switch matixes [4x4] for any switch)
+            // .yml must be edited by hand to get columns >= 10 (must start at 10 as it only works to 17 at by35)
+            if (switchNumber == 101) {switchNumber = 20;} 
+            if (switchNumber == 102) {switchNumber = 38;}
+            if (switchNumber == 103) {switchNumber = 24;}
+            if (switchNumber == 104) {switchNumber = 38;}
+            if (switchNumber == 111) {switchNumber = 19;}
+            if (switchNumber == 112) {switchNumber = 25;}
+            if (switchNumber == 113) {switchNumber = 23;}
+            if (switchNumber == 114) {switchNumber = 32;}
+            if (switchNumber == 121) {switchNumber = 18;} 
+            if (switchNumber == 122) {switchNumber = 26;}
+            if (switchNumber == 123) {switchNumber = 22;}
+            if (switchNumber == 124) {switchNumber = 31;}
+            if (switchNumber == 131) {switchNumber = 17;}
+            if (switchNumber == 132) {switchNumber = 27;}
+            if (switchNumber == 133) {switchNumber = 21;}
+            if (switchNumber == 134) {switchNumber = 30;}
+            if (switchNumber == 141) {switchNumber = 99;} 
+            if (switchNumber == 142) {switchNumber = 36;}
+            if (switchNumber == 143) {switchNumber = 16;}
+            if (switchNumber == 144) {switchNumber = 4;}
+            if (switchNumber == 151) {switchNumber = 99;}
+            if (switchNumber == 152) {switchNumber = 34;}
+            if (switchNumber == 153) {switchNumber = 15;}
+            if (switchNumber == 154) {switchNumber = 28;}
+            if (switchNumber == 161) {switchNumber = 99;} 
+            if (switchNumber == 162) {switchNumber = 38;}
+            if (switchNumber == 163) {switchNumber = 14;}
+            if (switchNumber == 164) {switchNumber = 39;}
+            if (switchNumber == 171) {switchNumber = 99;}
+            if (switchNumber == 172) {switchNumber = 29;}
+            if (switchNumber == 173) {switchNumber = 5;}
+            if (switchNumber == 174) {switchNumber = 38;}
+
+
           PinmameSetSwitch(switchNumber, switchState->state);
         }
       }
